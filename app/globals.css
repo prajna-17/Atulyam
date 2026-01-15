@@ -4,23 +4,90 @@
   --background: #ffffff;
   --foreground: #171717;
 }
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background-color: #ffffff !important;
+  color: #171717;
   font-family: Arial, Helvetica, sans-serif;
+}
+
+.input {
+  width: 100%;
+  border: 1px solid #e5e7eb;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.form-input {
+  width: 100%;
+  background: #f8fafc;
+
+  padding: 7px 10px; /* 👈 smaller height */
+  font-size: 12.5px; /* 👈 slightly smaller text */
+  border-radius: 10px; /* 👈 tighter radius */
+
+  border: 1px solid #e2e8f0;
+  outline: none;
+
+  transition: all 0.25s ease;
+}
+
+.form-input:hover {
+  border-color: #cbd5e1;
+}
+
+.form-input:focus {
+  background: #ffffff;
+  border-color: #0a1a4f;
+  box-shadow: 0 0 0 1.5px rgba(10, 26, 79, 0.15);
+}
+
+/* Blue horizontal scrollbar */
+.blue-scrollbar {
+  scrollbar-width: thin; /* Firefox */
+  scrollbar-color: #3b82f6 transparent;
+}
+
+.blue-scrollbar::-webkit-scrollbar {
+  height: 6px; /* horizontal scrollbar height */
+}
+
+.blue-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.blue-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #3b82f6; /* blue */
+  border-radius: 999px;
+}
+
+.contact-input-exact {
+  width: 100%;
+  height: 48px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1px solid #9ca3af;
+  background-color: #ffffff;
+  font-size: 14px;
+  color: #111827;
+  outline: none;
+}
+
+.contact-input-exact::placeholder {
+  color: #9ca3af;
+}
+
+.contact-input-exact:focus {
+  border-color: #a855f7; /* subtle purple like screenshot */
+}
+
+textarea.contact-input-exact {
+  height: auto;
+  padding: 14px 16px;
 }
