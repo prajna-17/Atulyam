@@ -140,10 +140,10 @@ export const properties = [
 
     location: "Sector 140A, Noida",
     images: [
-      "/img/noida/n32.jfif",
-      "/img/noida/n31.jfif",
-      "/img/noida/n33.jfif",
-      "/img/noida/n34.jfif",
+      "/img/noida/n32.jpg",
+      "/img/noida/n31.jpg",
+      "/img/noida/n33.jpg",
+      "/img/noida/n34.jpg",
     ],
     videos: [],
     description: "Modern office spaces and retail investment opportunity.",
@@ -213,11 +213,10 @@ export const properties = [
 
     location: "Sector 150, Noida",
     images: [
-      "/img/noida/n51.jfif",
-      "/img/noida/n52.jfif",
-      "/img/noida/n53.jfif",
-      "/img/noida/n54.jfif",
-      "/img/noida/n55.jfif",
+      "/img/noida/n51.jpg",
+      "/img/noida/n52.jpg",
+      "/img/noida/n53.jpg",
+      "/img/noida/n54.jpg",
     ],
     videos: [],
     description: "Smart homes by Tata Value Homes with green spaces.",
