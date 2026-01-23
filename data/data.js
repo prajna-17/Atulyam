@@ -55,7 +55,7 @@ export const properties = [
 
     location: "Sector 94, Noida",
     images: [
-      "/img/noida/n1m3m5.jfif",
+      "/img/noida/n1m3m5.jpg",
       "/img/noida/n1m3m.png",
       "/img/noida/n1m3m2.png",
       "/img/noida/n1m3m3.png",
