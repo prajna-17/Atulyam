@@ -101,7 +101,7 @@ export default function Header() {
             Team
           </MobileLink>
           <MobileLink onClick={() => setMenuOpen(false)} href="/cities">
-            cities{" "}
+            Cities{" "}
           </MobileLink>
           <MobileLink onClick={() => setMenuOpen(false)} href="/about">
             About Us
