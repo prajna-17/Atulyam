@@ -1,8 +1,24 @@
 "use client";
 
 import Image from "next/image";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
 
 export default function AboutStats() {
+  const router = useRouter();
+  const [clicked, setClicked] = useState(false);
+
+  const handleLoadMore = () => {
+    const audio = new Audio("/sounds/pop.mp3");
+    audio.play();
+
+    setClicked(true);
+
+    setTimeout(() => {
+      router.push("/listings");
+    }, 300);
+  };
+
   return (
     <section className="w-full bg-white py-16 lg:py-24">
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6">
@@ -33,13 +49,22 @@ export default function AboutStats() {
             </h2>
 
             <p className="text-sm text-white/75 leading-relaxed max-w-md mb-8">
-              Lorem ipsum dolor sit amet consectetur. Lacinia justo in consequat
-              consectetur. Egestas massa posuere tellus vitae viverra
-              suspendisse arcu ultricies interdum.
+              We simplify your property journey by offering verified listings,
+              prime locations, and transparent guidance. Whether you’re buying,
+              renting, or investing — we help you make smarter decisions with
+              ease.
             </p>
 
-            <button className="border border-white/60 px-6 py-2 rounded-md text-sm hover:bg-white hover:text-[#050B2E] transition w-fit">
-              Load More
+            <button
+              onClick={handleLoadMore}
+              className={`
+    border border-white/60 px-6 py-2 rounded-md text-sm
+    transition-all duration-300 w-fit
+    hover:bg-white hover:text-[#050B2E]
+    ${clicked ? "scale-95" : "scale-100"}
+  `}
+            >
+              Load More →
             </button>
           </div>
 

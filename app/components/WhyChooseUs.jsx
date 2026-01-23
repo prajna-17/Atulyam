@@ -1,17 +1,54 @@
 "use client";
 
 import Image from "next/image";
+import { useState } from "react";
 
 export default function WhyChooseUs() {
+  const whyChooseUs = [
+    {
+      title: "Trusted Property Experts",
+      desc: "We bring deep market knowledge and honest advice to help you make confident property decisions.",
+    },
+    {
+      title: "Personalized Property Solutions",
+      desc: "Your needs matter. We carefully shortlist properties that fit your budget, lifestyle, and future plans.",
+    },
+    {
+      title: "Smooth & Hassle-Free Process",
+      desc: "From the first inquiry to final paperwork, we manage everything so you don’t have to worry.",
+    },
+  ];
+
+  const [showPopup, setShowPopup] = useState(false);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    // 🔊 play sound
+    const audio = new Audio("/sounds/pop.mp3");
+    audio.play();
+
+    // show popup
+    setShowPopup(true);
+
+    // auto close popup
+    setTimeout(() => {
+      setShowPopup(false);
+    }, 2500);
+
+    // reset form
+    e.target.reset();
+  };
+
   return (
-    <section className="w-full bg-[#050B2E] py-16 md:py-24">
+    <section className="w-full bg-[#050B2E] py-16 md:py-24 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         {/* Heading */}
         <h2 className="text-white text-2xl sm:text-3xl font-semibold mb-12 max-w-md">
           Why Our Service Is The <br /> Perfect Choice?
         </h2>
 
-        {/* ================= DESKTOP VERSION (UNTOUCHED) ================= */}
+        {/* ================= DESKTOP VERSION (UNCHANGED) ================= */}
         <div className="relative rounded-2xl overflow-hidden hidden md:block">
           <Image
             src="/img/p3.png"
@@ -26,15 +63,14 @@ export default function WhyChooseUs() {
           <div className="absolute inset-0 flex items-center justify-between px-16">
             {/* LEFT TEXT */}
             <div className="text-white max-w-md space-y-10">
-              {[1, 2, 3].map((num) => (
-                <div key={num}>
+              {whyChooseUs.map((item, index) => (
+                <div key={index}>
                   <h3 className="text-3xl font-bold mb-2">
-                    {String(num).padStart(2, "0")}. <br />
-                    <span className="text-xl font-semibold">Lorem Ipsum</span>
+                    {String(index + 1).padStart(2, "0")}. <br />
+                    <span className="text-xl font-semibold">{item.title}</span>
                   </h3>
                   <p className="text-white/80 text-sm leading-relaxed max-w-[360px]">
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                    diam nonummy nibh euismod.
+                    {item.desc}
                   </p>
                 </div>
               ))}
@@ -47,7 +83,7 @@ export default function WhyChooseUs() {
               </h4>
               <div className="w-20 h-[2px] bg-gray-400 mb-6"></div>
 
-              <form className="space-y-4 text-sm">
+              <form onSubmit={handleSubmit} className="space-y-4 text-sm">
                 {[
                   { label: "Inquiry Type", type: "select" },
                   { label: "Name", type: "text", placeholder: "John Doe" },
@@ -67,11 +103,15 @@ export default function WhyChooseUs() {
                       {field.label}
                     </label>
                     {field.type === "select" ? (
-                      <select className="w-full border border-gray-300 rounded-md px-3 py-2">
+                      <select
+                        required
+                        className="w-full border border-gray-300 rounded-md px-3 py-2"
+                      >
                         <option>Renting Property</option>
                       </select>
                     ) : (
                       <input
+                        required={field.type !== "tel"}
                         type={field.type}
                         placeholder={field.placeholder}
                         className="w-full border border-gray-300 rounded-md px-3 py-2"
@@ -102,9 +142,8 @@ export default function WhyChooseUs() {
           </div>
         </div>
 
-        {/* ================= MOBILE VERSION ================= */}
+        {/* ================= MOBILE VERSION (UNCHANGED) ================= */}
         <div className="md:hidden">
-          {/* IMAGE + TEXT */}
           <div className="relative rounded-2xl overflow-hidden">
             <Image
               src="/img/p3.png"
@@ -116,39 +155,38 @@ export default function WhyChooseUs() {
             <div className="absolute inset-0 bg-black/45" />
 
             <div className="absolute inset-0 p-6 flex flex-col justify-center space-y-8">
-              {[1, 2, 3].map((num) => (
-                <div key={num} className="text-white">
-                  <h3 className="text-2xl font-bold mb-1">
-                    {String(num).padStart(2, "0")}.{" "}
-                    <span className="text-lg font-semibold">Lorem Ipsum</span>
+              {whyChooseUs.map((item, index) => (
+                <div key={index} className="text-white">
+                  <h3 className="text-sm font-bold mb-1">
+                    {String(index + 1).padStart(2, "0")}. <br />
+                    <span className="text-lg font-semibold">{item.title}</span>
                   </h3>
                   <p className="text-white/80 text-sm leading-relaxed">
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                    {item.desc}{" "}
                   </p>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* FORM BELOW IMAGE */}
           <div className="bg-white rounded-2xl p-5 mt-6 shadow-xl">
-            <h4 className="text-lg font-semibold text-[#050B2E] mb-2">
-              Real Estate Inquiry Form
-            </h4>
-            <div className="w-20 h-[2px] bg-gray-400 mb-6"></div>
-
-            <form className="space-y-4 text-sm">
-              <select className="w-full border border-gray-300 rounded-md px-3 py-2">
+            <form onSubmit={handleSubmit} className="space-y-4 text-sm">
+              <select
+                required
+                className="w-full border border-gray-300 rounded-md px-3 py-2"
+              >
                 <option>Renting Property</option>
               </select>
 
               <input
+                required
                 type="text"
                 placeholder="John Doe"
                 className="w-full border border-gray-300 rounded-md px-3 py-2"
               />
 
               <input
+                required
                 type="email"
                 placeholder="example@domain.com"
                 className="w-full border border-gray-300 rounded-md px-3 py-2"
@@ -176,6 +214,21 @@ export default function WhyChooseUs() {
           </div>
         </div>
       </div>
+
+      {/* ================= SUCCESS POPUP ================= */}
+      {showPopup && (
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center">
+          <div className="absolute inset-0 bg-black/40" />
+          <div className="relative bg-white px-6 py-4 rounded-xl shadow-xl text-center">
+            <p className="text-[#050B2E] font-semibold text-lg">
+              Inquiry Sent Successfully 🎉
+            </p>
+            <p className="text-sm text-gray-500 mt-1">
+              Our team will contact you shortly.
+            </p>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

@@ -24,10 +24,6 @@ export default function Home() {
       </Reveal>
 
       <Reveal delay={0.1}>
-        <WideSelection />
-      </Reveal>
-
-      <Reveal delay={0.1}>
         <WhyChooseUs />
       </Reveal>
 
@@ -41,6 +37,9 @@ export default function Home() {
 
       <Reveal delay={0.1}>
         <ClientsReview />
+      </Reveal>
+      <Reveal delay={0.1}>
+        <WideSelection />
       </Reveal>
     </>
   );

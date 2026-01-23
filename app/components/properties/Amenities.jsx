@@ -1,8 +1,16 @@
 import { FaSwimmingPool, FaParking } from "react-icons/fa";
 import { MdElevator } from "react-icons/md";
 import { GiGate } from "react-icons/gi";
+const AMENITY_ICONS = {
+  Lift: <MdElevator />,
+  Parking: <FaParking />,
+  "Car parking": <FaParking />,
+  "Swimming Pool": <FaSwimmingPool />,
+  "Paved Compound": <GiGate />,
+  "Gated Society": <GiGate />,
+};
 
-export default function Amenities() {
+export default function Amenities({ property }) {
   return (
     <section className="px-4 sm:px-7 py-6 max-w-6xl mx-auto">
       <div
@@ -18,24 +26,20 @@ export default function Amenities() {
 
         <div
           className="
-            grid grid-cols-1
-            sm:grid-cols-2
-            gap-y-6 sm:gap-y-8
-            gap-x-8 lg:gap-x-24
-            px-0 sm:px-6 lg:px-20
-          "
+    grid grid-cols-1
+    sm:grid-cols-2
+    gap-y-6 sm:gap-y-8
+    gap-x-8 lg:gap-x-24
+    px-0 sm:px-6 lg:px-20
+  "
         >
-          {/* LEFT COLUMN */}
-          <div className="pl-0 sm:pl-4 lg:pl-10 space-y-6 sm:space-y-8">
-            <AmenityItem icon={<MdElevator />} label="Lift" />
-            <AmenityItem icon={<FaParking />} label="Car parking" />
-          </div>
-
-          {/* RIGHT COLUMN */}
-          <div className="pl-0 sm:pl-4 lg:pl-6 space-y-6 sm:space-y-8">
-            <AmenityItem icon={<FaSwimmingPool />} label="Swimming Pool" />
-            <AmenityItem icon={<GiGate />} label="Paved Compound" />
-          </div>
+          {property.amenities?.map((amenity, index) => (
+            <AmenityItem
+              key={index}
+              icon={AMENITY_ICONS[amenity]}
+              label={amenity}
+            />
+          ))}
         </div>
       </div>
     </section>
@@ -58,7 +62,7 @@ function AmenityItem({ icon, label }) {
           hover:scale-110 hover:text-[#122a7a]
         "
       >
-        {icon}
+        {icon || <GiGate />}{" "}
       </span>
 
       <span className="text-sm font-medium text-gray-700">{label}</span>

@@ -24,9 +24,9 @@ const AboutPage = () => {
         <SuccessStory />
       </Reveal>
 
-      <Reveal delay={0.15}>
+      {/* <Reveal delay={0.15}>
         <TeamSection />
-      </Reveal>
+      </Reveal> */}
     </>
   );
 };

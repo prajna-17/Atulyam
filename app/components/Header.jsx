@@ -53,11 +53,11 @@ export default function Header() {
           <Link href="/" className={navClass("/")}>
             Home
           </Link>
-          <Link href="/services" className={navClass("/services")}>
-            Services
+          <Link href="/team" className={navClass("/team")}>
+            Team
           </Link>
-          <Link href="/properties" className={navClass("/properties")}>
-            Properties
+          <Link href="/cities" className={navClass("/cities")}>
+            Cities
           </Link>
           <Link href="/about" className={navClass("/about")}>
             About Us
@@ -97,8 +97,8 @@ export default function Header() {
           <MobileLink onClick={() => setMenuOpen(false)} href="/">
             Home
           </MobileLink>
-          <MobileLink onClick={() => setMenuOpen(false)} href="/services">
-            Services
+          <MobileLink onClick={() => setMenuOpen(false)} href="/team">
+            Team
           </MobileLink>
           <MobileLink onClick={() => setMenuOpen(false)} href="/properties">
             Properties

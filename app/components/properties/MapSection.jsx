@@ -1,4 +1,11 @@
-export default function MapSection() {
+export default function MapSection({ property }) {
+  const lat = property?.coordinates?.lat;
+  const lng = property?.coordinates?.lng;
+
+  if (!lat || !lng) return null;
+
+  const mapSrc = `https://www.google.com/maps?q=${lat},${lng}&z=14&output=embed`;
+
   return (
     <section className="px-4 sm:px-7 py-6 sm:py-8 max-w-6xl mx-auto">
       <div
@@ -11,7 +18,7 @@ export default function MapSection() {
       >
         <iframe
           title="Property Location"
-          src="https://www.google.com/maps?q=33.8025,-84.2871&z=14&output=embed"
+          src={mapSrc}
           className="
             w-full
             h-[240px] sm:h-[280px] md:h-[320px]

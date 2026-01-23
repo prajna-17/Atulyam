@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { FiMapPin, FiPhone, FiMessageSquare } from "react-icons/fi";
 
-export default function PropertyDetails() {
+export default function PropertyDetails({ property }) {
   return (
     <section className="px-4 sm:px-7 py-4 max-w-6xl mx-auto mt-10">
       <div
@@ -16,17 +16,11 @@ export default function PropertyDetails() {
           {/* Title + Description */}
           <div>
             <h2 className="text-2xl font-semibold text-gray-800">
-              Allampus Villa, Noida
+              {property.name}, {property.city.toUpperCase()}
             </h2>
 
             <p className="mt-3 text-sm text-gray-600 leading-relaxed max-w-[620px]">
-              It is a long established fact that a reader will be distracted by
-              the readable content of a page when looking at its layout. The
-              point of using Lorem Ipsum is that it has a more or less normal
-              distribution of letters making it readable. Many desktop
-              publishing packages use Lorem Ipsum as default text. Various
-              versions have evolved over the years with slight changes. This
-              helps designers focus more on layout rather than content.
+              {property.description || "No description available."}
             </p>
           </div>
 
@@ -44,12 +38,24 @@ export default function PropertyDetails() {
             </h3>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <ConfigItem label="Developer Name" value="Hariom Builder" />
-              <ConfigItem label="Project Name" value="Hariom Builder" />
-              <ConfigItem label="Rera No." value="ABCD123456789" />
-              <ConfigItem label="Property Type" value="Personal" />
-              <ConfigItem label="Apartment/Villa" value="Villa" />
-              <ConfigItem label="Possession Status" value="From March, 2026" />
+              <ConfigItem
+                label="Developer Name"
+                value={property.configuration?.developer}
+              />
+              <ConfigItem
+                label="Project Name"
+                value={property.configuration?.project}
+              />
+              <ConfigItem
+                label="Rera No."
+                value={property.configuration?.rera}
+              />
+              <ConfigItem label="Property Type" value={property.type} />
+              <ConfigItem label="Apartment/Villa" value={property.type} />
+              <ConfigItem
+                label="Possession Status"
+                value={property.configuration?.possession}
+              />
             </div>
           </div>
         </div>
@@ -69,17 +75,16 @@ export default function PropertyDetails() {
           >
             <div className="relative w-[80px] h-[80px] mx-auto">
               <Image
-                src="/img/r1.jpeg"
-                alt="Agent"
+                src={property.agent?.image || "/img/r1.jpeg"}
+                alt={property.agent?.name || "Agent"}
                 fill
-                className="rounded-full object-cover
-                transition-transform duration-500
-                group-hover:scale-105"
+                className="rounded-full object-cover transition-transform
+              duration-500 group-hover:scale-105"
               />
             </div>
 
-            <h4 className="mt-4 font-semibold text-gray-800 group-hover:text-[#0A1A4F] transition-colors">
-              Lorem Ipsum
+            <h4 className="mt-4 font-semibold text-gray-800">
+              {property.agent?.name || "Property Agent"}
             </h4>
 
             <span className="text-[11px] bg-blue-100 text-blue-700 px-3 py-1 rounded-full inline-block mt-1">
@@ -88,7 +93,7 @@ export default function PropertyDetails() {
 
             <div className="flex items-center justify-center gap-2 text-sm text-gray-500 mt-4">
               <FiMapPin />
-              550 Hudson Hills
+              {property.agent?.location || property.location}
             </div>
 
             <div className="flex gap-3 mt-5">
